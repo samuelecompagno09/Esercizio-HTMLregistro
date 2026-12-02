@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>Voti</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='stile.css') }}">
+    </head>
+    <body>
+        <div class="intestazione">
+            <img src="{{ url_for('static', filename='logo.png') }}" alt="logo registro" width="100">
+            <h1 style="font-style: italic;">VOTI</h1>
+            <p style="font-size: 14px; opacity: 0.7;"><em>Il tuo spazio per monitorare i progressi, celebrare i traguardi e trasformare ogni risultato in un punto di partenza.</em></p>
+            <br>
+        </div>
+
+        <div class="menu">
+            <a class="voce" href="{{ url_for('registro') }}">Home</a>
+            <a class="voce" href="{{ url_for('calendario') }}">Calendario</a>
+            <a class="voce" href="{{ url_for('utente') }}">Utente</a>
+            <a class="voce" href="{{ url_for('notizie') }}">Notizie</a>
+        </div>
+
+        <div class="contenuto">
+            <p class="evidenziato">Qui hai il controllo completo sul tuo andamento scolastico: consulta tutte le valutazioni divise per materia e periodo, visualizza la media generale e quella di ogni singola disciplina e analizza i grafici di crescita nel tempo. Puoi anche usare il simulatore per calcolare quale voto ti serve per alzare la media, filtrare le prove per tipologia (scritto, orale, pratico) e leggere i commenti o i consigli lasciati dai docenti.</p>
+        </div>
+        <br>
+
+        <img src="{{ url_for('static', filename='voti.jpg') }}" alt="VOTI" width="750" style="display: block; margin: 0 auto;">
+        <br>
+    </body>
+</html>
