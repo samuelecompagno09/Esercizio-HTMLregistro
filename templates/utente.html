@@ -1,31 +1,18 @@
-<!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="utf-8">
-        <title>Utente</title>
-        <link rel="stylesheet" href="{{ url_for('static', filename='stile.css') }}">
-    </head>
-    <body>
-        <div class="intestazione">
-            <img src="{{ url_for('static', filename='logo.png') }}" alt="logo registro" width="100">
-            <h1 style="font-style: italic;">UTENTE</h1>
-            <p style="font-size: 14px; opacity: 0.7;"><em>Il tuo profilo per gestire i tuoi dati, personalizzare l'esperienza e tenere traccia del tuo percorso.</em></p>
-            <br>
-        </div>
+{% extends "base.html" %}
 
-        <div class="menu">
-            <a class="voce" href="{{ url_for('registro') }}">Home</a>
-            <a class="voce" href="{{ url_for('calendario') }}">Calendario</a>
-            <a class="voce" href="{{ url_for('voti') }}">Voti</a>
-            <a class="voce" href="{{ url_for('notizie') }}">Notizie</a>
-        </div>
+{% block titolo %}Utente{% endblock %}
 
-        <div class="contenuto">
-            <p class="evidenziato">Il tuo centro di controllo personale. Da qui aggiorni le tue informazioni di contatto, personalizzi le notifiche su voti e compiti, cambi la password per proteggere il tuo profilo e adatti l'interfaccia alle tue preferenze di studio.</p>
-        </div>
-        <br>
+{% block intestazione_pagina %}
+    <h1 style="font-style: italic;">UTENTE</h1>
+    <p style="font-size: 14px; opacity: 0.7;"><em>Il tuo profilo per gestire i tuoi dati, personalizzare l'esperienza e tenere traccia del tuo percorso.</em></p>
+{% endblock %}
 
-        <img src="{{ url_for('static', filename='utente.jpg') }}" alt="UTENTE" width="750" style="display: block; margin: 0 auto;">
-        <br>
-    </body>
-</html>
+{% block contenuto %}
+    <div class="contenuto">
+        <p class="evidenziato">Il tuo centro di controllo personale. Da qui aggiorni le tue informazioni di contatto, personalizzi le notifiche su voti e compiti, cambi la password per proteggere il tuo profilo e adatti l'interfaccia alle tue preferenze di studio.</p>
+    </div>
+    <br>
+
+    <img src="{{ url_for('static', filename='utente.jpg') }}" alt="UTENTE" width="750" style="display: block; margin: 0 auto;">
+    <br>
+{% endblock %}
