@@ -1,3 +1,31 @@
-{% extends "base.html"%}
-{% block contenuto %} 
+{% extends "base.html" %}
+
+{% block titolo %}Registro elettronico{% endblock %}
+
+{% block contenuto %}
+    <a href="{{ url_for('calendario') }}">
+        <img src="{{ url_for('static', filename='novembre2026.png') }}" alt="novembre2026" width="1000" style="display: block; margin: 0 auto;">
+    </a>
+    <br>
+
+    <a href="{{ url_for('utente') }}">
+        <img src="{{ url_for('static', filename='utente.jpg') }}" alt="UTENTE" width="750" style="display: block; margin: 0 auto;">
+    </a>
+    <br>
+
+    <a href="{{ url_for('voti') }}">
+        <img src="{{ url_for('static', filename='voti.jpg') }}" alt="VOTI" width="750" style="display: block; margin: 0 auto;">
+    </a>
+    <br>
+
+    <a href="{{ url_for('notizie') }}">
+        <img src="{{ url_for('static', filename='notizie.jpg') }}" alt="NOTIZIE" width="750" style="display: block; margin: 0 auto;">
+    </a>
+    <br>
+
+    <div class="contenuto">
+        <h2>Benvenuti</h2>
+        <p>Qui scrivi il testo della pagina.</p>
+        <p class="evidenziato">Un paragrafo importante.</p>
+    </div>
 {% endblock %}
