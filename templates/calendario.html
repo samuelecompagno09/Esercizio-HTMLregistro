@@ -1,26 +1,13 @@
-<!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="utf-8">
-        <title>Calendario</title>
-        <link rel="stylesheet" href="{{ url_for('static', filename='stile.css') }}">
-    </head>
-    <body>
-        <div class="intestazione">
-            <img src="{{ url_for('static', filename='logo.png') }}" alt="logo registro" width="100">
+{% extends "base.html" %}
+
+{% block titolo %}Calendario{% endblock %}
+
+{% block intestazione_pagina %}
             <h1 style="font-style: italic;">CALENDARIO</h1>
             <p style="font-size: 14px; opacity: 0.7;"><em>Il tuo spazio per pianificare le verifiche, tenere il ritmo e dare voce alle tue giornate.</em></p>
-            <br>
-        </div>
+     {% endblock %}
 
-        <div class="menu">
-            <a class="voce" href="{{ url_for('registro') }}">Home</a>
-            <a class="voce" href="{{ url_for('utente') }}">Utente</a>
-            <a class="voce" href="{{ url_for('voti') }}">Voti</a>
-            <a class="voce" href="{{ url_for('notizie') }}">Notizie</a>
-        </div>
-        <br>
-
+{% block contenuto %}
         <table border="1" style="width: 100px; height: 100px; margin: 0 auto; display: table;">
             <tr>
                 <th colspan="7">OTTOBRE 2026</th>
@@ -577,5 +564,4 @@
                 <td>4</td>
             </tr>
         </table>
-    </body>
-</html>
+{% endblock %}
