@@ -10,6 +10,23 @@
 {% block contenuto %}
     <div class="contenuto">
         <p class="evidenziato">Il tuo centro di controllo personale. Da qui aggiorni le tue informazioni di contatto, personalizzi le notifiche su voti e compiti, cambi la password per proteggere il tuo profilo e adatti l'interfaccia alle tue preferenze di studio.</p>
+
+        <form action="{{ url_for('utente') }}" method="POST">
+            <label for="nome">Nome:</label><br>
+            <input type="text" id="nome" name="nome" placeholder="Inserisci il tuo nome" required><br><br>
+
+            <label for="classe">Classe:</label><br>
+            <input type="text" id="classe" name="classe" placeholder="Es. 4A" required><br><br>
+
+            <label for="scuola">Scuola:</label><br>
+            <input type="text" id="scuola" name="scuola" placeholder="Inserisci la tua scuola" required><br><br>
+
+            <button type="submit">Salva dati</button>
+        </form>
+
+        {% if nome and classe and scuola %}
+            <p class="evidenziato">Dati salvati: <strong>{{ nome }}</strong> — Classe <strong>{{ classe }}</strong> — Scuola <strong>{{ scuola }}</strong></p>
+        {% endif %}
     </div>
     <br>
 
