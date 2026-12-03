@@ -1,8 +1,23 @@
-from flask import Flask, render_template
-app=Flask(__name__)
+from flask import Flask, render_template, request
+
+app = Flask(__name__)
+
+
+@app.context_processor
+def inject_menu():
+    voci_menu = [
+        {"etichetta": "Home", "endpoint": "homepage"},
+        {"etichetta": "Calendario", "endpoint": "calendario"},
+        {"etichetta": "Utente", "endpoint": "utente"},
+        {"etichetta": "Voti", "endpoint": "voti"},
+        {"etichetta": "Notizie", "endpoint": "notizie"},
+    ]
+    return {"menu": voci_menu}
+
+
 @app.route("/")
 def homepage():
-    return render_template("registro.html")
+    return render_template("index.html")
 
 
 @app.route("/calendario")
@@ -25,17 +40,25 @@ def registro():
     return render_template("registro.html")
 
 
-@app.route("/utente")
-def utente():
-    return render_template("utente.html")
-
-
 @app.route("/voti")
 def voti():
     return render_template("voti.html")
 
 
+@app.route("/utente", methods=["GET", "POST"])
+def utente():
+    nome = None
+    classe = None
+    scuola = None
+
+    if request.method == "POST":
+        nome = request.form.get("nome")
+        classe = request.form.get("classe")
+        scuola = request.form.get("scuola")
+
+    return render_template("utente.html", nome=nome, classe=classe, scuola=scuola)
 
 
-if __name__=='__main__':
+if __name__ == "__main__":
     app.run(debug=True)
+
