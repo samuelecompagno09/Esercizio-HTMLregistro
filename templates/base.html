@@ -2,7 +2,7 @@
 <html>
 <head>
     <meta charset="utf-8">
-    <title>{% block titolo %}Registro elettronico{% endblock %}</title>
+    <title>{% block titolo %}{% endblock %} - Registro elettronico</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='stile.css') }}">
 </head>
 <body>
@@ -16,11 +16,9 @@
     </div>
 
     <div class="menu">
-        <a class="voce" href="{{ url_for('homepage') }}">Home</a>
-        <a class="voce" href="{{ url_for('calendario') }}">Calendario</a>
-        <a class="voce" href="{{ url_for('utente') }}">Utente</a>
-        <a class="voce" href="{{ url_for('voti') }}">Voti</a>
-        <a class="voce" href="{{ url_for('notizie') }}">Notizie</a>
+        {% for voce in menu %}
+            <a class="voce" href="{{ url_for(voce.endpoint) }}">{{ voce.etichetta }}</a>
+        {% endfor %}
     </div>
     <br>
     <br>
