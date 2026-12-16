@@ -11,7 +11,103 @@
     <div class="contenuto">
         <p class="evidenziato">Qui hai il controllo completo sul tuo andamento scolastico: consulta tutte le valutazioni divise per materia e periodo, visualizza la media generale e quella di ogni singola disciplina e analizza i grafici di crescita nel tempo. Puoi anche usare il simulatore per calcolare quale voto ti serve per alzare la media, filtrare le prove per tipologia (scritto, orale, pratico) e leggere i commenti o i consigli lasciati dai docenti.</p>
     </div>
-    <br>
+    <div style="text-align: center;">
+    <p>Se non hai voti di una materia scrivi "X"</p>
+      <form action="{{ url_for('voti') }}" method="POST">
+            <label for="ita">Italiano:</label><br>
+            <input type="text" id="ita" name="ita" placeholder="Inserisci il tuo voto di italiano" required><br><br>
+
+            <label for="sci">Scienze:</label><br>
+            <input type="text" id="sci" name="sci" placeholder="Inserisci il tuo voto in scienze" required><br><br>
+
+            <label for="mate">Matematica:</label><br>
+            <input type="text" id="mate" name="mate" placeholder="Inserisci il tuo voto in matematica" required><br><br>
+
+            <label for="fis">Fisica:</label><br>
+            <input type="text" id="fis" name="fis" placeholder="Inserisci il tuo voto in fisica" required><br><br>
+
+            <label for="inf">Informatica:</label><br>
+            <input type="text" id="inf" name="inf" placeholder="Inserisci il tuo voto in Informatica" required><br><br>
+
+            <label for="sto">Storia:</label><br>
+            <input type="text" id="sto" name="sto" placeholder="Inserisci il tuo voto in storia" required><br><br>
+
+            <label for="fil">Filosofia:</label><br>
+            <input type="text" id="fil" name="fil" placeholder="Inserisci il tuo voto in filosofia" required><br><br>
+
+            <label for="mot">Motoria:</label><br>
+            <input type="text" id="mot" name="mot" placeholder="Inserisci il tuo voto in motoria" required><br><br>
+
+            <label for="art">Arte:</label><br>
+            <input type="text" id="art" name="art" placeholder="Inserisci il tuo voto in arte" required><br><br>
+
+            <label for="ing">Inglese:</label><br>
+            <input type="text" id="ing" name="ing" placeholder="Inserisci il tuo voto in inglese" required><br><br>
+
+            <label for="dir">Diritto:</label><br>
+            <input type="text" id="dir" name="dir" placeholder="Inserisci il tuo voto in diritto" required><br><br>
+
+            <button type="submit">Salva dati</button>
+        </form>
+        </div>
+
+        {% if ita %}
+        <br>
+        <table>
+            <thead>
+                <tr>
+                    <th>Materia</th>
+                    <th>1° voto</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Italiano</td>
+                    <td>{{ ita }}</td>
+                </tr>
+                <tr>
+                    <td>Scienze</td>
+                    <td>{{ sci }}</td>
+                </tr>
+                <tr>
+                    <td>Matematica</td>
+                    <td>{{ mate }}</td>
+                </tr>
+                <tr>
+                    <td>Fisica</td>
+                    <td>{{ fis }}</td>
+                </tr>
+                <tr>
+                    <td>Informatica</td>
+                    <td>{{ inf }}</td>
+                </tr>
+                <tr>
+                    <td>Storia</td>
+                    <td>{{ sto }}</td>
+                </tr>
+                <tr>
+                    <td>Filosofia</td>
+                    <td>{{ fil }}</td>
+                </tr>
+                <tr>
+                    <td>Motoria</td>
+                    <td>{{ mot }}</td>
+                </tr>
+                <tr>
+                    <td>Arte</td>
+                    <td>{{ art }}</td>
+                </tr>
+                <tr>
+                    <td>Inglese</td>
+                    <td>{{ ing }}</td>
+                </tr>
+                <tr>
+                    <td>Diritto</td>
+                    <td>{{ dir }}</td>
+                </tr>
+            </tbody>
+        </table>
+        {% endif %}
 
     <img src="{{ url_for('static', filename='voti.jpg') }}" alt="VOTI" width="750" style="display: block; margin: 0 auto;">
     <br>
