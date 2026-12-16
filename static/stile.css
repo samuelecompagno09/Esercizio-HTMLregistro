@@ -51,3 +51,24 @@ text-decoration: none;
 .voce + .voce {
   border-left: 1px solid gray;
 }
+
+table {
+  width: 60%;
+  margin: 20px auto;
+  border-collapse: collapse; 
+  font-family: Verdana;
+  text-align: center;
+}
+
+th {
+  background-color: rgb(140, 0, 0); 
+  color: white;
+  padding: 12px;
+  border: 1px solid #201e1b;
+}
+
+td {
+  padding: 10px;
+  border: 1px solid gray;
+  color: #201e1b;
+}
