@@ -40,9 +40,38 @@ def registro():
     return render_template("registro.html")
 
 
-@app.route("/voti")
+@app.route("/voti", methods=["GET", "POST"])
 def voti():
-    return render_template("voti.html")
+    ita = None
+    sci = None
+    mate = None
+    fis = None
+    inf = None
+    sto = None
+    fil = None
+    mot = None
+    art = None
+    ing = None
+    dir = None
+
+    if request.method == "POST":
+        ita = request.form.get("ita")
+        sci = request.form.get("sci")
+        mate = request.form.get("mate")
+        fis = request.form.get("fis")
+        inf = request.form.get("inf")
+        sto = request.form.get("sto")
+        fil = request.form.get("fil")
+        mot = request.form.get("mot")
+        art = request.form.get("art")
+        ing = request.form.get("ing")
+        dir = request.form.get("dir")
+
+    return render_template(
+        "voti.html",
+        ita=ita, sci=sci, mate=mate, fis=fis, inf=inf,
+        sto=sto, fil=fil, mot=mot, art=art, ing=ing, dir=dir
+    )
 
 
 @app.route("/utente", methods=["GET", "POST"])
@@ -61,4 +90,3 @@ def utente():
 
 if __name__ == "__main__":
     app.run(debug=True)
-
