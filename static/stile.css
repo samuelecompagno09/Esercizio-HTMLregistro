@@ -72,3 +72,21 @@ td {
   border: 1px solid gray;
   color: #201e1b;
 }
+
+.scrittevoti {
+    font-family: Georgia, "Times New Roman", serif;
+    color: #800000;
+    font-weight: bold;
+    font-size: 16px;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+}
+
+.scrittevoti2 {
+    font-family: Georgia, "Times New Roman", serif;
+    color: #4a2c2a;
+    font-weight: normal; 
+    font-size: 15px;
+    letter-spacing: 0.3px;
+    margin-bottom: 5px;
+}
