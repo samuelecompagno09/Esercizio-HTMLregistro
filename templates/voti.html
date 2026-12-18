@@ -12,39 +12,40 @@
         <p class="evidenziato">Qui hai il controllo completo sul tuo andamento scolastico: consulta tutte le valutazioni divise per materia e periodo, visualizza la media generale e quella di ogni singola disciplina e analizza i grafici di crescita nel tempo. Puoi anche usare il simulatore per calcolare quale voto ti serve per alzare la media, filtrare le prove per tipologia (scritto, orale, pratico) e leggere i commenti o i consigli lasciati dai docenti.</p>
     </div>
     <div style="text-align: center;">
-    <p>Se non hai voti di una materia scrivi "X"</p>
+    <p class="scrittevoti">Se non hai voti di una materia scrivi "X"</p>
+    <br>
       <form action="{{ url_for('voti') }}" method="POST">
-            <label for="ita">Italiano:</label><br>
+            <p class="scrittevoti2"><label for="ita">Italiano:</label><br></p>
             <input type="text" id="ita" name="ita" placeholder="Inserisci il tuo voto di italiano" required><br><br>
 
-            <label for="sci">Scienze:</label><br>
+            <p class="scrittevoti2"><label for="sci">Scienze:</label><br></p>
             <input type="text" id="sci" name="sci" placeholder="Inserisci il tuo voto in scienze" required><br><br>
 
-            <label for="mate">Matematica:</label><br>
+            <p class="scrittevoti2"><label for="mate">Matematica:</label><br></p>
             <input type="text" id="mate" name="mate" placeholder="Inserisci il tuo voto in matematica" required><br><br>
 
-            <label for="fis">Fisica:</label><br>
+            <p class="scrittevoti2"><label for="fis">Fisica:</label><br></p>
             <input type="text" id="fis" name="fis" placeholder="Inserisci il tuo voto in fisica" required><br><br>
 
-            <label for="inf">Informatica:</label><br>
+            <p class="scrittevoti2"><label for="inf">Informatica:</label><br></p>
             <input type="text" id="inf" name="inf" placeholder="Inserisci il tuo voto in Informatica" required><br><br>
 
-            <label for="sto">Storia:</label><br>
+            <p class="scrittevoti2"><label for="sto">Storia:</label><br></p>
             <input type="text" id="sto" name="sto" placeholder="Inserisci il tuo voto in storia" required><br><br>
 
-            <label for="fil">Filosofia:</label><br>
+            <p class="scrittevoti2"><label for="fil">Filosofia:</label><br></p>
             <input type="text" id="fil" name="fil" placeholder="Inserisci il tuo voto in filosofia" required><br><br>
 
-            <label for="mot">Motoria:</label><br>
+            <p class="scrittevoti2"><label for="mot">Motoria:</label><br></p>
             <input type="text" id="mot" name="mot" placeholder="Inserisci il tuo voto in motoria" required><br><br>
 
-            <label for="art">Arte:</label><br>
+            <p class="scrittevoti2"><label for="art">Arte:</label><br></p>
             <input type="text" id="art" name="art" placeholder="Inserisci il tuo voto in arte" required><br><br>
 
-            <label for="ing">Inglese:</label><br>
+            <p class="scrittevoti2"><label for="ing">Inglese:</label><br></p>
             <input type="text" id="ing" name="ing" placeholder="Inserisci il tuo voto in inglese" required><br><br>
 
-            <label for="dir">Diritto:</label><br>
+            <p class="scrittevoti2"><label for="dir">Diritto:</label><br></p>
             <input type="text" id="dir" name="dir" placeholder="Inserisci il tuo voto in diritto" required><br><br>
 
             <button type="submit">Salva dati</button>
@@ -108,7 +109,7 @@
             </tbody>
         </table>
         {% endif %}
-
+<br>
     <img src="{{ url_for('static', filename='voti.jpg') }}" alt="VOTI" width="750" style="display: block; margin: 0 auto;">
     <br>
 {% endblock %}
